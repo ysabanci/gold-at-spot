@@ -1,0 +1,39 @@
+name: ci
+
+# Every pull request and every push to master: formatting, vet and the tests. They
+# need no internet: the exchanges refuse GitHub's US runners, and a run must not
+# depend on what the market did.
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+# A push to a pull request ends the run of the commit it replaces. On master
+# every commit keeps its own.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false # nothing is downloaded
+      - name: changelog.d
+        run: ./changelog.sh check
+      - name: gofmt
+        run: |
+          out=$(gofmt -l .)
+          if [ -n "$out" ]; then echo "not formatted: $out"; exit 1; fi
+      - name: go vet
+        run: go vet ./...
+      - name: go test
+        run: go test -count=1 ./...
