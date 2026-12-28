@@ -59,8 +59,8 @@ An exchange that lists a gold contract also publishes an index, which is what it
 spot gold to be worth. Once a day the contract is compared with four of these:
 
 ```mermaid
-flowchart LR
-  I["Gold indices<br/>Kraken, Binance, Bybit, OKX"] --> R
+flowchart TB
+  I["Gold indices<br/>Kraken, Binance,<br/>Bybit, OKX"] --> R
   U["USDT in dollars<br/>Coinbase"] --> R
   C["The contract<br/>Binance XAUUSDT"] --> R["Last 16 open quarter hours<br/>index ÷ contract"]
   R -->|"the median"| F["One factor<br/>for the whole day"]
