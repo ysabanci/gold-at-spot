@@ -16,8 +16,13 @@ func TestWhatIsPublishedIsCurrent(t *testing.T) {
 		}
 	}
 	for name, lang := range map[string]string{"../README.md": "en", "../README.tr.md": "tr"} {
-		if got, err := os.ReadFile(name); err != nil || !strings.Contains(string(got), table(lang)) {
+		got, err := os.ReadFile(name)
+		if err != nil || !strings.Contains(string(got), table(lang)) {
 			t.Errorf("%s does not have this table (%v):\n%s", name, err, table(lang))
+		}
+		// A paragraph's lines are broken where they fit, not by unicode's spaces.
+		if text := strings.ReplaceAll(string(got), "\n", " "); !strings.Contains(text, others(lang)) {
+			t.Errorf("%s does not say %q", name, others(lang))
 		}
 	}
 }
@@ -28,7 +33,7 @@ func TestWhatIsPublishedIsCurrent(t *testing.T) {
 func TestTheIndicesTellOpenFromShut(t *testing.T) {
 	stopped := time.Date(2026, 12, 24, 18, 45, 0, 0, time.UTC)
 	began := time.Date(2026, 12, 27, 23, 0, 0, 0, time.UTC)
-	ps := lines(movesCSV)
+	ps := lines(movesCSV, 1)
 	seen := 0
 	for i, p := range ps {
 		if p.at.Hour() == 22 {

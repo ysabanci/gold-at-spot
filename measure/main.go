@@ -3,10 +3,11 @@
 //
 //	go run ./measure
 //
-// ratio.csv is what it measures against, a line for every minute gold traded from
-// 21 to 28 December 2026: the median of eleven public sources of its spot price,
-// over the contract's price. moves.csv is how much the exchanges' indices moved in
-// each quarter hour, in ten-thousandths of the price.
+// ratio.csv is what it measures against, a line for every recorded minute gold
+// traded in from 21 to 28 December 2026: the median of eleven public sources of its
+// spot price over the contract's price, and the same of the seven among them that no
+// factor is read from. moves.csv is how much the exchanges' indices moved in each
+// quarter hour, in ten-thousandths of the price.
 package main
 
 import (
@@ -41,7 +42,7 @@ const (
 )
 
 func main() {
-	fmt.Print(table("en"))
+	fmt.Print(table("en"), "\nagainst the seven sources no factor is read from: ", others("en"), "\n")
 	for name, svg := range pictures() {
 		if err := os.MkdirAll(filepath.Dir(name), 0o755); err != nil {
 			log.Fatal(err)
@@ -58,14 +59,15 @@ type point struct {
 	v  float64
 }
 
-func lines(csv string) (out []point) {
+// lines reads one column of a recording; its first is the time.
+func lines(csv string, column int) (out []point) {
 	for i, line := range strings.Split(strings.TrimSpace(csv), "\n") {
 		if i == 0 {
 			continue
 		}
-		at, v, _ := strings.Cut(line, ",")
-		t, err := time.Parse("2006-01-02T15:04Z", at)
-		f, ferr := strconv.ParseFloat(v, 64)
+		cells := strings.Split(line, ",")
+		t, err := time.Parse("2006-01-02T15:04Z", cells[0])
+		f, ferr := strconv.ParseFloat(cells[column], 64)
 		if err != nil || ferr != nil {
 			log.Fatalf("line %d: %q", i+1, line)
 		}
@@ -75,8 +77,16 @@ func lines(csv string) (out []point) {
 }
 
 // off is how many dollars above spot a factor k puts the contract, minute by minute.
-func off(k func(time.Time) float64) (out []point) {
-	for _, p := range lines(ratioCSV) {
+func off(k func(time.Time) float64) []point { return offFrom(all, k) }
+
+// The columns of ratio.csv.
+const (
+	all   = 1 // the eleven sources
+	seven = 2 // those no factor is read from
+)
+
+func offFrom(sources int, k func(time.Time) float64) (out []point) {
+	for _, p := range lines(ratioCSV, sources) {
 		out = append(out, point{p.at, (k(p.at) - p.v) * ounce})
 	}
 	return out
@@ -117,9 +127,19 @@ func table(lang string) string {
 	return b.String()
 }
 
+// others is what the README says of the seven sources no factor is read from.
+func others(lang string) string {
+	ps := offFrom(seven, goldspot.New().At)
+	say := "%s in a typical minute and %s in 95 of 100"
+	if lang == "tr" {
+		say = "tipik bir dakikada %s, 100 dakikanın 95'inde en çok %s"
+	}
+	return fmt.Sprintf(say, dollars(lang, size(ps, 0.5)), dollars(lang, size(ps, 0.95)))
+}
+
 func dollars(lang string, v float64) string {
 	if lang == "tr" {
-		return comma(fmt.Sprintf("%.2f $", v))
+		return comma(fmt.Sprintf("%.2f\u00a0$", v)) // not to be parted at a line's end
 	}
 	return fmt.Sprintf("$%.2f", v)
 }

@@ -2,9 +2,9 @@
 
 **Türkçesi: [README.tr.md](README.tr.md)**
 
-The gold price that is free, live and comes with a history is a futures contract's,
-and it stands about six dollars above spot gold, the price a broker shows. This
-brings it to spot with one number a day, worked out from public data: no key, no
+The gold price you can have for free, live and with its history, is a futures
+contract's. It stands about six dollars above spot gold, the price a broker shows.
+This brings it to spot with one number a day, worked out from public data: no key, no
 subscription, twelve requests and about 150 KB a day.
 
 <picture>
@@ -19,10 +19,14 @@ subscription, twelve requests and about 150 KB a day.
 | At worst | $8.59 | **$2.16** |
 | In the first five minutes after Christmas | $5.56 | **$0.14** |
 
-How far each was from the median of eleven public sources of the spot price, over the
-4,909 minutes gold traded from 21 to 28 December 2026. It was written for the gold
-chart of [Trader](https://github.com/ysabanci/trader) and runs there
-([see it live](https://trader.yigitsabanci.com/demo?lang=en)).
+How far each was from the median of eleven public sources of the spot price, over 4,909
+minutes of trading recorded from 21 to 28 December 2026. The sources are Swissquote,
+gold-api.com, Hyperliquid's oracle and the gold indices of eight exchanges. The factor
+is read from four of those indices, so the other seven sources were also taken alone:
+$0.33 in a typical minute and $1.16 in 95 of 100, much the same.
+
+The method was written for the gold chart of [Trader](https://github.com/ysabanci/trader)
+and runs there ([see it live](https://trader.yigitsabanci.com/demo?lang=en)).
 
 ## The problem
 
@@ -77,12 +81,12 @@ flowchart LR
 nothing already drawn moves. A factor that followed the indices minute by minute would
 stay closer to spot, but it would redraw the chart under its reader.
 
-**Why medians.** One odd quarter hour, or one exchange that is wrong or silent, changes
-nothing.
+**Why medians.** One odd quarter hour, or one exchange that is wrong or silent, hardly
+moves the result.
 
 ## The day that ended early
 
-"The last hours gold was open" is where this goes wrong if it is taken from a clock.
+The first step asks when gold was open, and a clock does not know that.
 
 On 24 December gold stopped trading at 13:45 New York, a little over three hours early.
 From then on the indices stood still while the contract traded on, with nothing to hold

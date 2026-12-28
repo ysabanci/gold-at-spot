@@ -59,8 +59,8 @@
 <text x="668.0" y="283.0" fill="#9c9c9c">açık</text>
 <path d="M153.5 111.0v-6H431.5v6" fill="none" stroke="#efefef" stroke-width="1.5"/>
 <text x="153.5" y="83.0" font-weight="600" fill="#efefef">Altının işlem gördüğü son dört saat</text>
-<text x="153.5" y="99.0" fill="#9c9c9c">ertesi işlem günü tipik fark 0,19 $</text>
+<text x="153.5" y="99.0" fill="#9c9c9c">ertesi işlem günü tipik fark 0,19 $</text>
 <path d="M381.0 177.0v-6H659.0v6" fill="none" stroke="#efefef" stroke-width="1.5"/>
 <text x="381.0" y="149.0" font-weight="600" fill="#efefef">Saate göre son dört saat</text>
-<text x="381.0" y="165.0" fill="#9c9c9c">ertesi işlem günü tipik fark 2,83 $</text>
+<text x="381.0" y="165.0" fill="#9c9c9c">ertesi işlem günü tipik fark 2,83 $</text>
 </svg>

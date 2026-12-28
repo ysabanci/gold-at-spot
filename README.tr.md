@@ -14,14 +14,18 @@ hesaplanıyor: anahtar yok, abonelik yok, günde on iki istek ve yaklaşık 150 
 
 | | Kontrat | Günün çarpanıyla |
 |---|---:|---:|
-| Tipik bir dakikada | 6,06 $ | **0,34 $** |
-| 100 dakikanın 95'inde en çok | 6,83 $ | **1,19 $** |
-| En kötü dakikada | 8,59 $ | **2,16 $** |
-| Noel'den sonraki ilk beş dakikada | 5,56 $ | **0,14 $** |
+| Tipik bir dakikada | 6,06 $ | **0,34 $** |
+| 100 dakikanın 95'inde en çok | 6,83 $ | **1,19 $** |
+| En kötü dakikada | 8,59 $ | **2,16 $** |
+| Noel'den sonraki ilk beş dakikada | 5,56 $ | **0,14 $** |
 
 Her ikisinin, spot fiyatı veren herkese açık on bir kaynağın ortancasına uzaklığı; 21–28
-Aralık 2026'da altının işlem gördüğü 4.909 dakika. Yöntem
-[Trader](https://github.com/ysabanci/trader)'ın altın grafiği için yazıldı ve orada
+Aralık 2026'da altın işlem görürken kaydedilen 4.909 dakika. Kaynaklar Swissquote,
+gold-api.com, Hyperliquid'in kendi altın fiyatı ve sekiz borsanın altın endeksi. Çarpan bu
+endekslerin dördünden hesaplandığı için öbür yedi kaynağa ayrıca bakıldı, sonuç hemen hemen aynı:
+tipik bir dakikada 0,33 $, 100 dakikanın 95'inde en çok 1,16 $.
+
+Yöntem [Trader](https://github.com/ysabanci/trader)'ın altın grafiği için yazıldı ve orada
 çalışıyor ([canlı gör](https://trader.yigitsabanci.com/demo)).
 
 ## Sorun
@@ -39,7 +43,7 @@ Grafikten altı dolar düşmek uzun süre işe yaramaz:
 </picture>
 
 Kontrat ilk yılında spotun %0,40 üstü ile %0,12 altı arasında gezdi; fark bir günden
-ötekine tipik olarak 0,85 $ değişiyor.
+ötekine tipik olarak 0,85 $ değişiyor.
 
 Başka bir fiyatı çizmek de olmuyor. Bedava spot fiyatları tek bir sayıdan ibaret, geçmişi
 yok. Borsaların altın endekslerinin geçmişi var ama mumları kötü: 55 gün boyunca kontratın
@@ -77,16 +81,16 @@ hiçbir şey yerinden oynamıyor. Endeksleri dakika dakika izleyen bir çarpan s
 dururdu ama grafiği bakanın gözü önünde yeniden çizerdi.
 
 **Neden ortanca?** Tek bir tuhaf çeyrek saat ya da yanlış veren, susan tek bir borsa sonucu
-değiştirmiyor.
+pek oynatmıyor.
 
 ## Erken biten gün
 
-"Altının açık olduğu son saatler" saate bakarak alınırsa iş burada bozuluyor.
+İlk adım altının ne zaman açık olduğunu soruyor; saat bunu bilmez.
 
 24 Aralık'ta altın New York saatiyle 13:45'te, üç saatten biraz fazla erken kapandı. O andan
 sonra endeksler yerinde durdu, kontrat ise onu tutacak bir şey olmadan işlem görmeyi sürdürdü
 ve üç dolara yakın kaydı. Saate göre son dört saat işte bu kaymayı ölçer; ertesi işlem
-gününün tamamı 2,83 $ yanlış olurdu.
+gününün tamamı 2,83 $ yanlış olurdu.
 
 Yarım günlerin listesini her yıl elle tutmak gerekirdi. Oysa endeksler bunu kendileri ele
 veriyor:
@@ -114,7 +118,7 @@ saatin hepsinde doğru çıktı.
 ## Nerede yetmiyor
 
 - Günde tek sayı, gün içinde olanı izleyemez. 24 Aralık'ta düzeltilmiş fiyat kapanışa doğru
-  spotun 1,67 $ altına inmişti.
+  spotun 1,67 $ altına inmişti.
 - Karşılaştırma tek bir haftayı kapsıyor, o da sakin bir hafta. Kayıt Ocak 2027'nin ortasına,
   yılbaşı kapanışının sonrasına kadar sürüyor.
 - `days.txt`'teki eski günler daha az endekse dayanıyor: Mayıs 2026'ya kadar yalnız Binance,

@@ -125,7 +125,7 @@ func week(s *sheet) {
 	s.levels(left, right, y, []float64{-2, 0, 2, 4, 6, 8}, func(v float64) string {
 		t := fmt.Sprintf("$%g", math.Abs(v))
 		if s.lang == "tr" {
-			t = fmt.Sprintf("%g $", math.Abs(v))
+			t = fmt.Sprintf("%g\u00a0$", math.Abs(v))
 		}
 		if v < 0 {
 			return "−" + t
@@ -220,7 +220,7 @@ func eve(s *sheet) {
 		s.add(`<rect x="%.1f" y="52" width="10" height="10" rx="2" fill="%s"/>`, at, []string{s.blue, s.gray}[i])
 		s.text(at+16, 61, key, "")
 	}
-	for _, p := range lines(movesCSV) {
+	for _, p := range lines(movesCSV, 1) {
 		if p.at.Before(from) || !p.at.Before(from.Add(hours*time.Hour)) {
 			continue
 		}
