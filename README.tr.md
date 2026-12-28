@@ -58,8 +58,8 @@ Altın kontratı olan borsalar bir de endeks yayımlar: spot altının onlara g�
 ettiği. Kontrat günde bir kez bunların dördüyle karşılaştırılıyor:
 
 ```mermaid
-flowchart LR
-  I["Altın endeksleri<br/>Kraken, Binance, Bybit, OKX"] --> R
+flowchart TB
+  I["Altın endeksleri<br/>Kraken, Binance,<br/>Bybit, OKX"] --> R
   U["USDT kaç dolar<br/>Coinbase"] --> R
   C["Kontrat<br/>Binance XAUUSDT"] --> R["Son 16 açık çeyrek saat<br/>endeks ÷ kontrat"]
   R -->|"ortanca"| F["Bütün gün için<br/>tek çarpan"]
